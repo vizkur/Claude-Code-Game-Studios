@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "pixelart": {
+      "command": "uvx",
+      "args": [
+        "--from",
+        "git+https://github.com/vizkur/pixelart-mcp@23cf1e02fdfd3e61bf9d3eced99b0562024036a3",
+        "python",
+        "-m",
+        "pixelart_mcp"
+      ]
+    }
+  }
+}

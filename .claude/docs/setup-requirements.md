@@ -21,6 +21,7 @@ says so).
 | Tool | Used By | Purpose | Install |
 | ---- | ---- | ---- | ---- |
 | **jq** | Hooks (8 of 12) | JSON parsing in commit/push/asset/agent hooks | See below |
+| **uv** | The `pixelart` MCP server in `.mcp.json`, granted to `technical-artist` | Draws, animates and exports pixel art. Only needed for pixel-art games. The first start downloads the server from GitHub, at the commit pinned in `.mcp.json` | [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/) |
 
 ### Installing jq
 
@@ -70,6 +71,7 @@ Run these commands to check prerequisites:
 git --version          # Should show git version
 bash --version         # Should show bash version
 jq --version           # Should show jq version (optional)
+uv --version           # Should show uv version (optional, pixel art only)
 python --version       # Required: Python 3 (python3 or py also work)
 ```
 
@@ -79,7 +81,8 @@ python --version       # Required: Python 3 (python3 or py also work)
 | ---- | ---- |
 | **jq** | Nothing is lost: every hook falls back to `grep` to read its JSON input. jq is only more robust with unusual input. |
 | **Python 3** | Not optional (see Required). Every setting falls back to its default, because `project.yaml` is read through Python; the asset hook skips JSON validation and says so; a commit that stages data JSON is blocked. |
-| **Both** | As without Python. |
+| **jq and Python 3** | As without Python. |
+| **uv** | The `pixelart` MCP server does not start, so its drawing tools are missing. Nothing else changes. |
 
 ## Optional Performance Settings
 
